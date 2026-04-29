@@ -1,0 +1,8 @@
+node_modules/
+.env
+**/dialogflow-credentials.json
+frontend/dist/
+.DS_Store
+Thumbs.db
+.claude
+*.log

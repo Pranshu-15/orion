@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Light theme (default) ── */
+:root, [data-theme="light"] {
+  --bg-page:       #F0EFF5;
+  --bg-card:       #FFFFFF;
+  --bg-chat:       #F5F5F8;
+  --bg-surface:    #F6F5F2;
+  --bg-input:      #F5F5F8;
+  --bg-icon:       #FFFFFF;
+
+  --text-p:        #1A1825;
+  --text-s:        #6B6880;
+  --text-t:        #A09DB8;
+
+  --border:        rgba(0,0,0,0.08);
+  --border-s:      rgba(0,0,0,0.06);
+  --border-input:  #E2E0E8;
+  --border-muted:  rgba(0,0,0,0.1);
+
+  --bot-bg:        #FFFFFF;
+  --bot-border:    #E8E8EC;
+  --bot-text:      #1A1825;
+
+  --card-shadow:   0 4px 24px rgba(0,0,0,0.06);
+  --widget-shadow: 0 8px 40px rgba(0,0,0,0.18);
+
+  --typing-dot:    #B0AEBF;
+  --avatar-bg:     #E2E0E8;
+  --divider:       rgba(0,0,0,0.06);
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --bg-page:       #0F0E17;
+  --bg-card:       #1C1A24;
+  --bg-chat:       #13111C;
+  --bg-surface:    #201E2B;
+  --bg-input:      #201E2B;
+  --bg-icon:       #2A2738;
+
+  --text-p:        #EDE9FE;
+  --text-s:        #9D99B0;
+  --text-t:        #6B6880;
+
+  --border:        rgba(255,255,255,0.08);
+  --border-s:      rgba(255,255,255,0.05);
+  --border-input:  rgba(255,255,255,0.12);
+  --border-muted:  rgba(255,255,255,0.12);
+
+  --bot-bg:        #27243A;
+  --bot-border:    rgba(255,255,255,0.1);
+  --bot-text:      #EDE9FE;
+
+  --card-shadow:   0 4px 24px rgba(0,0,0,0.4);
+  --widget-shadow: 0 8px 40px rgba(0,0,0,0.6);
+
+  --typing-dot:    #6B6880;
+  --avatar-bg:     #2A2738;
+  --divider:       rgba(255,255,255,0.06);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-p);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* ── Bubble launch animation ── */
+@keyframes bubbleLaunch {
+  0%   { transform: translateY(var(--launch-y, 60px)) scale(0.85); filter: blur(4px); opacity: 0.5; }
+  50%  { transform: translateY(calc(var(--launch-y, 60px) * 0.3)) scale(1.05); filter: blur(2px); opacity: 0.8; }
+  80%  { filter: blur(0.5px); }
+  100% { transform: translateY(0) scale(1); filter: blur(0); opacity: 1; }
+}
+.bubble-launching {
+  animation: bubbleLaunch 450ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform;
+}
+
+/* ── Typing dots ── */
+@keyframes typingPulse {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%       { opacity: 1.0; transform: translateY(-2px); }
+}
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--typing-dot);
+  display: inline-block;
+  animation: typingPulse 400ms ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 100ms; }
+.typing-dot:nth-child(3) { animation-delay: 200ms; }
+
+/* ── Send button fade ── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.send-btn-enter { animation: fadeIn 100ms ease-out forwards; }
+
+/* ── Widget / dropdown open ── */
+@keyframes widgetOpen {
+  0%   { opacity: 0; transform: scale(0.88) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Live dot pulse ── */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ── Mobile chat panel slide-up ── */
+@keyframes slideUp {
+  0%   { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
